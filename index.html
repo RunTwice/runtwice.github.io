@@ -19,6 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://runtwice.github.io/runtwice/og-image.png">
   <link rel="stylesheet" href="https://runtwice.github.io/runtwice/style.css">
+  <script defer src="https://runtwice.github.io/runtwice/instrument.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,33 +46,76 @@
   }
   </script>
 </head>
-<body>
-  <header class="wrap">
+<body class="rt-instrument">
+  <header class="rt-header">
     <a class="brand" href="https://runtwice.github.io/">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://runtwice.github.io/runtwice/logo-dark.svg">
         <img src="https://runtwice.github.io/runtwice/logo-light.svg" width="160" height="32" alt="RunTwice">
       </picture>
     </a>
-    <nav aria-label="Main">
-      <a href="https://runtwice.github.io/runtwice/">Docs</a>
-      <a href="https://runtwice.github.io/runtwice/zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
-      <a href="https://github.com/RunTwice">GitHub</a>
+    <nav aria-label="Main" data-moving-ink>
+      <a href="https://runtwice.github.io/runtwice/" data-ink-item>Docs</a>
+      <a href="https://runtwice.github.io/runtwice/zh-CN/" lang="zh-CN" hreflang="zh-CN" data-ink-item>简体中文</a>
+      <a href="https://github.com/RunTwice" data-ink-item>GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
   <main>
-    <div class="hero wrap">
+    <div class="hero rt-shell">
       <div>
-        <p class="label">Once to reproduce. Twice to verify.</p>
+        <p class="hero-eyebrow">Once to reproduce. Twice to verify.</p>
         <h1>Evidence-driven testing <span>for AI agents and developers.</span></h1>
         <p class="intro">AI speeds up coding and shifts the bottleneck to verification. RunTwice pairs a slim testing CLI and one-hop agent skill with independent deterministic engines — and publishes honest field tests showing what actually helps and what does not.</p>
-        <div class="actions">
+        <div class="hero-actions">
           <a class="cta" href="https://runtwice.github.io/runtwice/">Open runtwice docs <span aria-hidden="true">→</span></a>
-          <a class="secondary" href="https://runtwice.github.io/runtwice/layerfs-field-test/">Read LayerFS field test</a>
+          <a class="secondary" href="https://github.com/RunTwice">View on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="rt-xray" role="region" aria-label="Interactive X-Ray comparison: green tests versus survived mutant">
+        <div class="rt-xray-bar">
+          <span>Run 1 → Run 2 · Drag scanline</span>
+          <span class="rt-xray-pct">52%</span>
+        </div>
+        <div class="rt-xray-stage">
+          <div class="rt-xray-layer rt-xray-surface">
+            <span class="rt-status">● RUN 1 · GREEN CI</span>
+            <div class="rt-rows">
+              <div class="rt-xray-row"><span>unit tests: 24/24</span><span>PASS</span></div>
+              <div class="rt-xray-row"><span>coverage report</span><span>94%</span></div>
+              <div class="rt-xray-row"><span>agent summary</span><span>DONE</span></div>
+            </div>
+          </div>
+          <div class="rt-xray-layer rt-xray-deep">
+            <span class="rt-status">▲ RUN 2 · BLIND SPOT EXPOSED</span>
+            <div class="rt-rows">
+              <div class="rt-xray-row is-fault"><span>retry_between_writes()</span><span>STOCK = 0</span></div>
+              <div class="rt-xray-row is-fault"><span>mutant: &gt;= 100 → &gt; 100</span><span>SURVIVED</span></div>
+              <div class="rt-xray-row"><span>runtwice audit</span><span>EXIT 1 / 2</span></div>
+            </div>
+            <div class="rt-trace-foot">Deterministic verdicts catch what passing summaries hide</div>
+          </div>
+          <canvas class="rt-xray-noise" aria-hidden="true"></canvas>
+          <div class="rt-scan-rule" data-readout="SCAN 52%" aria-hidden="true"></div>
         </div>
       </div>
     </div>
-    <section class="wrap columns">
+
+    <nav class="rt-manifesto-bar is-standalone" aria-label="Verification principles" data-moving-ink>
+      <a class="rt-tab" href="https://runtwice.github.io/runtwice/#p-01" data-ink-item aria-current="true">
+        <span class="rt-key">[01]</span>
+        <span class="rt-tab-title">Verification is the bottleneck.</span>
+      </a>
+      <a class="rt-tab" href="https://runtwice.github.io/runtwice/#p-02" data-ink-item>
+        <span class="rt-key">[02]</span>
+        <span class="rt-tab-title">Green tests are not proof.</span>
+      </a>
+      <a class="rt-tab" href="https://runtwice.github.io/runtwice/#p-03" data-ink-item>
+        <span class="rt-key">[03]</span>
+        <span class="rt-tab-title">Evidence must be deterministic.</span>
+      </a>
+    </nav>
+
+    <section class="rt-section-framed columns">
       <div>
         <p class="label">Field studies</p>
         <h2>Empirical notes &amp; benchmarks</h2>
@@ -82,7 +126,7 @@
         <p><a href="https://runtwice.github.io/runtwice/agent-test-order/"><strong>Test prioritization pilot (EN)</strong></a> · <a href="https://runtwice.github.io/runtwice/zh-CN/agent-test-order/">中文</a><br>0.43s saved on execution, 25.44s spent on a separate planning call.</p>
       </div>
     </section>
-    <section class="wrap columns">
+    <section class="rt-section-framed columns">
       <div>
         <p class="label">Tools</p>
         <h2>Small, independent building blocks</h2>
@@ -96,7 +140,10 @@
       </div>
     </section>
   </main>
-  <footer class="wrap">
+  <div class="rt-imprint-wrap" aria-hidden="true">
+    <canvas class="rt-imprint-canvas" data-rt-imprint="RUNTWICE"></canvas>
+  </div>
+  <footer class="rt-footer">
     <strong>RunTwice</strong>
     <nav aria-label="Resources">
       <a href="https://runtwice.github.io/llms.txt">llms.txt</a>
