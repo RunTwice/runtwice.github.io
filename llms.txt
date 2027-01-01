@@ -1,0 +1,30 @@
+# RunTwice
+
+> Evidence-driven software testing for AI agents and developers. Once to reproduce. Twice to verify.
+
+AI speeds up coding. Verification keeps up when agents choose the right testing methods, run targeted mutation checks against passing tests, and hand the final verdict back to deterministic checks.
+
+## Primary site and field studies
+
+- [RunTwice documentation & quickstart (EN)](https://runtwice.github.io/runtwice/)
+- [RunTwice 文档与快速上手（简体中文）](https://runtwice.github.io/runtwice/zh-CN/)
+- [LayerFS field test: 5 FUSE journeys, 10 semantic mutants, and blind-eval lessons](https://runtwice.github.io/runtwice/layerfs-field-test/)
+- [LayerFS 实战复盘（简体中文）](https://runtwice.github.io/runtwice/zh-CN/layerfs-field-test/)
+- [One-hop SKILL.md routing pilot (27 slots across Go, JS, and Python)](https://runtwice.github.io/runtwice/one-hop-skill/)
+- [一跳 SKILL.md 路由实证（简体中文）](https://runtwice.github.io/runtwice/zh-CN/one-hop-skill/)
+- [Test prioritization pilot (0.43s saved vs 25.44s planning)](https://runtwice.github.io/runtwice/agent-test-order/)
+- [Full runtwice llms.txt](https://runtwice.github.io/runtwice/llms.txt)
+
+## Tools
+
+- [runtwice](https://github.com/RunTwice/runtwice) (`v0.5.0`) — 3 flat commands (`map`, `patches`, `audit`) + 2,630-byte one-hop `SKILL.md`
+  - Install: `uv tool install git+https://github.com/RunTwice/runtwice.git@v0.5.0`
+  - Skill: `runtwice map --install-skill`
+- [experimental/user-journey-testing](https://github.com/RunTwice/runtwice/tree/main/experimental/user-journey-testing) — standalone incubating QA skill for real user journeys, compatibility, sustained load, and fault recovery
+- [racepin](https://github.com/RunTwice/racepin) — control thread order in a Linux x86_64 binary without recompiling
+- [subsim](https://github.com/RunTwice/subsim) — deterministic simulation testing for C++17 modules with seed replay
+- [6-field evidence handoff contract](https://github.com/RunTwice/.github/blob/main/HANDOFF.md) — `subject`, `claim`, `conditions`, `reproducer`, `oracle`, `evidence`
+
+## Boundaries
+
+RunTwice publishes small, replayable pilots honestly — including ties, negative results, and unattributed runs. Always read the scope and limits section on each study before generalizing numbers.
